@@ -1,0 +1,51 @@
+{
+  "name": "music-core",
+  "version": "0.1.0",
+  "description": "Pitch, key signatures and note values — the tables every music project ends up writing out again. Dependency-free ES modules, with a classic-script build for pages that cannot take one.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "module": "src/index.mjs",
+  "types": "types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.mjs"
+    },
+    "./pitch": "./src/pitch.mjs",
+    "./key": "./src/key.mjs",
+    "./duration": "./src/duration.mjs",
+    "./global": "./dist/music-core.global.js"
+  },
+  "files": [
+    "src",
+    "dist",
+    "types",
+    "build.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test"
+  },
+  "keywords": [
+    "music-theory",
+    "pitch",
+    "midi",
+    "key-signature",
+    "circle-of-fifths",
+    "note-duration",
+    "musicxml",
+    "vexflow",
+    "sheet-music"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeffrey-nz/music-core.git"
+  },
+  "homepage": "https://github.com/jeffrey-nz/music-core#readme",
+  "bugs": {
+    "url": "https://github.com/jeffrey-nz/music-core/issues"
+  }
+}
