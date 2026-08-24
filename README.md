@@ -47,6 +47,33 @@ letters against score-reader's implementation, every row of `KS_COUNT`,
 and the generated ladder is compared against all forty-five of music-app's rows
 pasted in verbatim. Deleting the originals is a checked change, not a hopeful one.
 
+## Who uses it, and what it found on the way in
+
+| | how it takes it | what it deleted |
+| --- | --- | --- |
+| `score-reader` | vendored, `vendor/music-core/` plus a byte-identity gate | `PSTEP`, `PSHARP`, `PFLAT`, `SHARP_KEYS`, `FLAT_KEYS`, `keyName`, `DUR`, and `keySignature.mjs`'s own tables |
+| `procmusic` | vendored, the classic build, loaded first in `index.html` | `KEY_VEX`, `KS_COUNT`, `KF_COUNT`, `SHARP_PCS`, `FLAT_PCS`, `SHARP_NAMES`, `FLAT_NAMES`, `DUR_TABLE`, `NOTE_NAMES`, `NOTE_NAMES_FLAT`, `midiHz` |
+| `music-app` | vendored, directory import; `.mjs` added to Metro and jest | `SEMITONE_RANGE` (45 rows), `pitchToSemitoneIndex` |
+
+**Two real bugs came out with the tables**, both in procmusic, and both found by
+a differential test rather than by reading the code:
+
+- **C# major and A# minor drew a key signature they then ignored.** `KEY_VEX`
+  carried both and correctly drew seven sharps; `KS_COUNT` stopped at six, so
+  `buildKeyAccidentals` answered with an *empty set* — every note in the piece
+  was treated as unaltered by the key and got its own printed accidental, on a
+  stave whose signature already said so. Two tables that had to agree, one of
+  them a row short. Derived from the circle of fifths there is no row to omit.
+- **The duration search rounded up at the barline.** A tie went to the longer
+  value, and durations reach that search already clamped to the room left in the
+  bar — so five values on the sixteenth-grid were written *past* the barline.
+
+Neither was reachable from this module's own tests. That is the argument for
+writing a differential test in the **consumer** as well: *"is the circle of fifths
+right"* and *"does this repository still get the answers it got yesterday"* are
+different questions, and only the second one catches two tables that disagreed
+with each other.
+
 ## What is deliberately not here
 
 A shared module is only worth having if everything in it is genuinely the same
