@@ -5,10 +5,16 @@
  * the file it produced. Small enough to read, which is the point: a consumer in
  * TypeScript (music-app) should be able to see the whole contract here.
  *
- * KEEP IN STEP WITH src/. There is no check that these match — that would need
- * the TypeScript compiler, which this project deliberately does not depend on —
- * so a name added to src/ and not added here is invisible to a TS consumer, and
- * a signature changed in src/ and not here is worse than invisible.
+ * KEEP IN STEP WITH src/. test/types.test.mjs checks the NAMES both ways — a
+ * function exported by src/ and not declared here fails, and so does a name
+ * declared here that does not exist. That clause was planted against (the
+ * midiToHz declaration removed) and named it.
+ *
+ * IT DOES NOT CHECK THE SIGNATURES. Whether toMidi really returns a number or
+ * null, whether the flats argument is really optional — that needs tsc, which is
+ * the dependency this package does not take. A wrong signature here is still
+ * only caught by a consumer, and that is a real hole, smaller than a missing
+ * name and stated rather than papered over.
  */
 
 export type Step = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G'

@@ -161,9 +161,14 @@ import { keyAlter } from 'music-core/key' // or one module at a time
 <script>MusicCore.midiToVexKey(61, true)</script>
 ```
 
-TypeScript typings are hand-written in `types/index.d.ts`. They are small enough
-to read, which is the point — but there is no check that they match `src/`, so a
-name added to one and not the other is invisible to a TypeScript consumer.
+TypeScript typings are hand-written in `types/index.d.ts` — small enough to read,
+which is the point. `test/types.test.mjs` checks the **names** both ways: a
+function exported by `src/` and not declared there fails, and so does a name
+declared there that does not exist. That clause was planted against, by deleting
+the `midiToHz` declaration, and it named it.
+
+It does **not** check the signatures — that needs `tsc`, which is the dependency
+this package does not take. A wrong type here is still only caught by a consumer.
 
 ## API
 
