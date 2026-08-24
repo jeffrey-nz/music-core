@@ -27,7 +27,7 @@ repository, and none of them wrong yet:
 | `procmusic/.../theory.js` | `NOTE_NAMES`, `NOTE_NAMES_FLAT`, `midiName` | | |
 | `procmusic/.../vexsheet.js` | `SHARP_NAMES`, `FLAT_NAMES`, `midiToKey` | `KEY_VEX`, `KS_COUNT`, `KF_COUNT`, `SHARP_PCS`, `FLAT_PCS` | `DUR_TABLE`, `beatsToVexDur` |
 | `procmusic/.../bgm-synth.js` | `midiHz` | | |
-| `music-app/src/data/music-data.ts` | `SEMITONE_RANGE` (44 rows, by hand), `pitchToSemitoneIndex` | | `NoteDuration` |
+| `music-app/src/data/music-data.ts` | `SEMITONE_RANGE` (45 rows, by hand), `pitchToSemitoneIndex` | | `NoteDuration` |
 
 `score-reader/src/keySignature.mjs` was already written to stop a *fifth* copy
 appearing inside that one repository, and its own header says why: "rather than a
@@ -37,7 +37,7 @@ argument one level up.
 **Enumeration is the thing being replaced.** procmusic's `KS_COUNT` listed twelve
 key names against their sharp counts and `KF_COUNT` twelve more against flats —
 twenty-four hand-written rows to say what *"the nth key round the circle has n
-accidentals"* says. music-app's `SEMITONE_RANGE` was forty-four note names in a
+accidentals"* says. music-app's `SEMITONE_RANGE` was forty-five note names in a
 column. Neither had a typo. Both were a place for one.
 
 **Every table it replaces is asserted against, row by row, in `test/`.** Not
