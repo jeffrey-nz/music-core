@@ -92,6 +92,28 @@ test('the floor never overruns what it was given', () => {
   }
 })
 
+//[[ THE TIE GOES TO THE SHORTER VALUE WHEREVER IT FALLS, not only between two
+//   types. Within one type the dots count up, so walking in order and keeping
+//   the later of two equals handed every tie between a value and its own dotted
+//   form to the LONGER one: 1.25 came out a dotted crotchet, 2.5 a dotted minim,
+//   5 a dotted semibreve -- each overrunning what was asked for. ]]
+test('a tie breaks toward the shorter value, between types and within one', () => {
+  for (const [asked, want] of [[1.25, 1], [2.5, 2], [5, 4], [0.625, 0.5], [3.5, 3]]) {
+    assert.equal(D.quartersToVex(asked).quarters, want, `${asked} quarters`)
+  }
+  // ...and whatever order the caller lists the types in.
+  assert.equal(D.quartersToVex(1.25, { types: ['quarter', 'half'] }).quarters, 1)
+  assert.equal(D.quartersToVex(3, { types: ['half', 'whole'], maxDots: 0 }).quarters, 2)
+  assert.equal(D.quartersToVex(3, { types: ['whole', 'half'], maxDots: 0 }).quarters, 2)
+})
+
+test('the floor honours a restricted list of types', () => {
+  assert.equal(D.quartersToVexFloor(0.9, { types: ['quarter', 'half'] }), null, 'nothing allowed fits')
+  assert.equal(D.quartersToVexFloor(1.9, { types: ['quarter', 'half'] }).quarters, 1.5)
+  assert.equal(D.quartersToVexFloor(0.2).quarters, 0.1875, 'a dotted 32nd, unrestricted')
+  assert.equal(D.quartersToVexFloor(0.2, { types: ['eighth', '16th'] }), null, 'but not when 32nds are ruled out')
+})
+
 test('the nearest answer can overrun and the floor cannot — on the same input', () => {
   assert.ok(D.quartersToVex(1.9).quarters > 1.9)     // rounds up to a minim
   assert.ok(D.quartersToVexFloor(1.9).quarters <= 1.9)

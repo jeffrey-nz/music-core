@@ -374,9 +374,14 @@
         //   for, which at the end of a bar is a note past the barline. Overrunning
         //   is the failure that cannot be recovered from (see quartersToVexFloor
         //   below for the same argument); coming up short leaves a visible gap.
-        //   So <= rather than <, with the types walked longest-first, which lets a
-        //   later, shorter, equally-close candidate win. ]]
-        if (!best || err <= best.err) best = { type: type, vex: TYPE_VEX[type], dots: d, quarters: q, err: err }
+        //   The tie is broken on the VALUES, not on the order they are met in:
+        //   "<= with the types walked longest-first" held between types but not
+        //   within one, where the dots count UP -- 1.25 tied a crotchet and a
+        //   dotted crotchet and the dotted one, met second, won. A caller's own
+        //   `types` list can come in any order too. ]]
+        if (!best || err < best.err || (err === best.err && q < best.quarters)) {
+          best = { type: type, vex: TYPE_VEX[type], dots: d, quarters: q, err: err }
+        }
       }
     }
     if (!best) return null
@@ -393,8 +398,11 @@
     const o = opts || {}
     const maxDots = o.maxDots == null ? 1 : o.maxDots
     const tol = o.tolerance == null ? 1e-9 : o.tolerance
+    // `types` restricts this search as it does quartersToVex's: an engraver that cannot draw a 64th
+    // must not be handed one because it was the largest value that fitted.
+    const types = o.types || Object.keys(TYPE_QUARTERS)
     let best = null
-    for (const type of Object.keys(TYPE_QUARTERS)) {
+    for (const type of types) {
       for (let d = 0; d <= maxDots; d++) {
         const q = typeToQuarters(type, d)
         if (q == null || q > quarters + tol) continue
