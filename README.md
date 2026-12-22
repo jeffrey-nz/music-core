@@ -5,7 +5,7 @@ writing out again**. Dependency-free ES modules, plus a classic-script build for
 pages that cannot take one.
 
 ```js
-import { toMidi, midiToVexKey, keyAlter, quartersToVex } from 'music-core'
+import { toMidi, midiToVexKey, keyAlter, quartersToVex } from '@imprezio/music-core'
 
 toMidi('C', 4, 0)              // 60
 midiToVexKey(61, true)         // 'db/4'      — flats, because the key wants flats
@@ -143,8 +143,10 @@ that dropped a line would still export the name.
 
 ## Install
 
+On npm the package is `@imprezio/music-core`: the bare name was taken.
+
 ```sh
-npm install music-core
+npm install @imprezio/music-core
 ```
 
 Or copy `src/` in — it is four files and has no dependencies. That is what
@@ -152,12 +154,12 @@ score-reader does, under `vendor/music-core/`, because that project takes no npm
 dependencies at all; a gate there fails if the copy drifts from this source.
 
 ```js
-import * as MC from 'music-core'          // ES module
-import { keyAlter } from 'music-core/key' // or one module at a time
+import * as MC from '@imprezio/music-core'          // ES module
+import { keyAlter } from '@imprezio/music-core/key' // or one module at a time
 ```
 
 ```html
-<script src="node_modules/music-core/dist/music-core.global.js"></script>
+<script src="node_modules/@imprezio/music-core/dist/music-core.global.js"></script>
 <script>MusicCore.midiToVexKey(61, true)</script>
 ```
 
