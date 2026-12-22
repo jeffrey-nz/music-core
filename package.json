@@ -1,5 +1,5 @@
 {
-  "name": "music-core",
+  "name": "@imprezio/music-core",
   "version": "0.1.0",
   "description": "Pitch, key signatures and note values — the tables every music project ends up writing out again. Dependency-free ES modules, with a classic-script build for pages that cannot take one.",
   "type": "module",
@@ -24,6 +24,12 @@
     "README.md",
     "LICENSE"
   ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "node build.mjs",
     "test": "node build.mjs --check && node --test"
@@ -39,6 +45,7 @@
     "vexflow",
     "sheet-music"
   ],
+  "author": "Jeffrey Dick",
   "license": "MIT",
   "repository": {
     "type": "git",
